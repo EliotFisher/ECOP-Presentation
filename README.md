@@ -18,7 +18,8 @@ A 5-slide HTML presentation (about 6.5 minutes) for the Ocean Observing working 
 Open `index.html` in a browser (it works offline except for the web fonts).
 
 - Right arrow, Space or the side buttons: next slide. Left arrow: back.
-- `N`: show speaker notes. `F`: full screen.
+- Full screen: the button in the top-right corner, or press `F`. It hides when the mouse is still.
+- `N`: show speaker notes.
 - Add `#3` to the address to jump to slide 3.
 
 ## Credits
