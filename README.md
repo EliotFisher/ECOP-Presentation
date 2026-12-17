@@ -4,14 +4,14 @@ A 5-slide HTML presentation (about 6.5 minutes) for the Ocean Observing working 
 
 **Headline:** How can ocean observing meet real user needs? Connect what already exists, and let the users observe.
 
-| Slide | Speaker | Time |
-| --- | --- | --- |
-| 1. Connect what already exists | Peter | 1 min |
-| 2. Fisheries: the users became the observers | Peter | 1 min |
-| 3. Offshore wind: data stuck on company servers | Thulwaneng | 2 min |
-| 4. Four steps to get wind farm data into one system | Wan | 1.5 min |
-| 5. Summary on the organizers' template | Wan | 1 min |
-| 6. Sources and photo credits (appendix) | | |
+| Slide | Time |
+| --- | --- |
+| 1. Connect what already exists | 1 min |
+| 2. Fisheries: the users became the observers | 1 min |
+| 3. Offshore wind: data stuck on company servers | 2 min |
+| 4. Four steps to get wind farm data into one system | 1.5 min |
+| 5. Summary on the organizers' template | 1 min |
+| 6. Sources and photo credits (appendix) | |
 
 ## Presenting
 
