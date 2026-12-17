@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect what already exists · ECOP Leadership Workshop, Xiamen 2026</title>
+<meta name="claude:search" content="A five-slide presentation for an early career ocean professionals workshop on how ocean observing can meet real user needs. It uses fisheries and offshore wind as case studies and proposes four steps to get wind farm ocean data into a central system. Dark navy slides with world maps of ocean instruments and photos, with arrow-key navigation, speaker notes and a full-screen button. A slide deck or keynote-style talk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -360,9 +361,9 @@ No new instruments are needed, only agreements, standards and a reason for compa
   function toggleFs() {
     const el = document.documentElement;
     if (!(document.fullscreenElement || document.webkitFullscreenElement)) {
-      (el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+      try { const r = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen && el.webkitRequestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {}
     } else {
-      (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen());
+      try { const r = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {}
     }
   }
   function syncFs() {
