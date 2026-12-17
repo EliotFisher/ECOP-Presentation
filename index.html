@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect what already exists · ECOP Leadership Workshop, Xiamen 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #0B1D33;
+    --ink-2: #12294A;
+    --paper: #F4F1EA;
+    --soft: #BFD3E6;
+    --muted: #8FA6BF;
+    --teal: #3FC1B0;
+    --amber: #F2B84B;
+    --red: #E8604C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #050E1A; overflow: hidden; }
+  body { font-family: 'Inter', Arial, sans-serif; color: var(--paper); }
+  h1, h2, h3, .num { font-family: 'Space Grotesk', Arial, sans-serif; }
+
+  /* 1920x1080 stage scaled to fit the window */
+  #stage { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--ink); overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide aside { display: none; }
+
+  .eyebrow { font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+  h1 { font-size: 112px; line-height: 1.0; font-weight: 700; letter-spacing: -.02em; }
+  h2 { font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -.015em; }
+  h3 { font-size: 34px; line-height: 1.15; font-weight: 600; }
+  p, li { font-size: 28px; line-height: 1.4; color: var(--soft); }
+  .speaker { position: absolute; top: 56px; right: 88px; font-size: 22px; color: var(--soft); letter-spacing: .08em; text-transform: uppercase; z-index: 5; background: rgba(5,14,26,.6); padding: 6px 14px; border-radius: 4px; }
+  .credit { position: absolute; font-size: 16px; color: rgba(244,241,234,.75); background: rgba(5,14,26,.55); padding: 4px 10px; border-radius: 4px; z-index: 4; }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 56px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); z-index: 5; }
+
+  /* entrance motion */
+  .slide.active .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.active .rise.d1 { animation-delay: .12s; }
+  .slide.active .rise.d2 { animation-delay: .24s; }
+  .slide.active .rise.d3 { animation-delay: .36s; }
+  .slide.active .rise.d4 { animation-delay: .48s; }
+  .slide.active .rise.d5 { animation-delay: .6s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .slide.active .drift { animation: drift 14s ease-out both; }
+  @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .slide.active .rise, .slide.active .drift { animation: none; } .slide { transition: none; } }
+
+  /* ---------- Slide 1: cover ---------- */
+  .cover .bg { position: absolute; right: 0; top: 0; width: 1240px; height: 1080px; object-fit: cover; }
+  .cover .fade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 34%, rgba(11,29,51,.85) 48%, rgba(11,29,51,0) 75%), linear-gradient(0deg, var(--ink) 0%, rgba(11,29,51,0) 22%); }
+  .cover .content { position: absolute; left: 128px; top: 150px; width: 1000px; }
+  .cover h1 { margin: 28px 0 32px; }
+  .cover .sub { font-size: 36px; color: var(--soft); line-height: 1.3; width: 900px; }
+  .stats { position: absolute; left: 128px; bottom: 150px; display: flex; gap: 72px; }
+  .stat .num { font-size: 84px; font-weight: 700; color: var(--paper); line-height: 1; }
+  .stat .num.amber { color: var(--amber); }
+  .stat .num.teal { color: var(--teal); }
+  .stat p { font-size: 24px; margin-top: 10px; width: 300px; }
+
+  /* ---------- Slide 2: fisheries ---------- */
+  .fish .photo { position: absolute; left: 0; top: 0; width: 820px; height: 1080px; object-fit: cover; object-position: 60% 50%; }
+  .fish .content { position: absolute; left: 920px; top: 128px; width: 872px; }
+  .fish h2 { margin: 24px 0 36px; }
+  .big { display: flex; align-items: baseline; gap: 24px; margin-bottom: 28px; }
+  .big .num { font-size: 140px; line-height: .9; color: var(--amber); font-weight: 700; }
+  .big p { font-size: 30px; color: var(--paper); width: 480px; }
+  .ticks { list-style: none; display: grid; gap: 18px; margin-bottom: 40px; }
+  .ticks li { padding-left: 40px; position: relative; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: 14px; width: 20px; height: 4px; background: var(--teal); }
+  .inset { position: relative; width: 872px; height: 260px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(191,211,230,.2); }
+  .inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .inset span { position: absolute; left: 16px; bottom: 12px; font-size: 20px; color: var(--paper); background: rgba(5,14,26,.75); padding: 6px 12px; border-radius: 4px; }
+
+  /* ---------- Slide 3: offshore wind ---------- */
+  .wind .photo { position: absolute; left: 0; top: 0; width: 1920px; height: 520px; object-fit: cover; object-position: 50% 78%; }
+  .wind .shade { position: absolute; left: 0; top: 0; width: 1920px; height: 520px; background: linear-gradient(180deg, rgba(11,29,51,0) 15%, rgba(11,29,51,.75) 55%, var(--ink) 100%); }
+  .wind .headline { position: absolute; left: 128px; top: 300px; width: 1500px; }
+  .wind .headline h2 { margin-top: 16px; text-shadow: 0 2px 24px rgba(5,14,26,.6); }
+  .wind .row { position: absolute; left: 128px; right: 128px; top: 590px; display: grid; grid-template-columns: 520px 1fr; gap: 72px; }
+  .wind .scale .num { font-size: 120px; color: var(--teal); line-height: .95; font-weight: 700; }
+  .wind .scale p { margin-top: 12px; }
+  .wind .scale p b { color: var(--paper); }
+  .barriers h3 { margin-bottom: 22px; color: var(--paper); }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .chip { background: var(--ink-2); border-left: 6px solid var(--red); padding: 20px 24px; border-radius: 6px; }
+  .chip b { display: block; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; color: var(--paper); margin-bottom: 4px; }
+  .chip span { font-size: 22px; color: var(--soft); line-height: 1.35; display: block; }
+
+  /* ---------- Slide 4: the fix ---------- */
+  .fix .bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .28; }
+  .fix .content { position: absolute; left: 128px; top: 128px; width: 1664px; }
+  .fix h2 { margin: 20px 0 48px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .step { background: rgba(18,41,74,.92); border-top: 6px solid var(--teal); border-radius: 8px; padding: 32px 30px 36px; }
+  .step .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; color: var(--teal); line-height: 1; }
+  .step h3 { margin: 18px 0 14px; color: var(--paper); }
+  .step p { font-size: 24px; line-height: 1.4; }
+  .proof { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .proof div { background: rgba(244,241,234,.08); border: 1px solid rgba(244,241,234,.18); border-radius: 8px; padding: 22px 28px; }
+  .proof b { color: var(--amber); font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; }
+  .proof p { font-size: 23px; margin-top: 6px; }
+
+  /* ---------- Slide 5: template summary ---------- */
+  .summary { background: var(--paper); }
+  .summary .band { position: absolute; left: 0; top: 0; width: 1920px; height: 236px; background: var(--ink); border-bottom: 10px solid var(--teal); }
+  .summary .band .eyebrow { position: absolute; left: 96px; top: 52px; color: var(--soft); text-transform: none; letter-spacing: .02em; font-weight: 500; }
+  .summary .band h2 { position: absolute; left: 96px; top: 100px; width: 1700px; font-size: 56px; color: var(--paper); }
+  .summary .speaker { color: var(--soft); top: 46px; background: none; }
+  .grid4 { position: absolute; left: 96px; top: 290px; width: 1120px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .box { background: #E3EEF2; border: 1px solid #C9DCE3; padding: 28px 30px; border-radius: 4px; min-height: 330px; }
+  .box h3 { color: var(--ink); font-size: 32px; margin-bottom: 14px; }
+  .box p { color: #2E4258; font-size: 23px; line-height: 1.42; }
+  .follow { position: absolute; left: 1244px; top: 290px; width: 580px; background: #D2E4EA; border: 1px solid #BCD3DB; border-radius: 4px; padding: 28px 30px; }
+  .follow h3 { color: var(--ink); font-size: 32px; margin-bottom: 14px; }
+  .follow dl dt { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; color: var(--ink); font-size: 22px; margin-top: 10px; }
+  .follow dl dd { color: #2E4258; font-size: 19px; line-height: 1.35; }
+  .summary .footer { color: #4A5F78; bottom: 40px; left: 96px; right: 96px; }
+
+  /* ---------- Slide 6: credits ---------- */
+  .credits .content { position: absolute; left: 128px; top: 128px; width: 1664px; }
+  .credits h2 { font-size: 56px; margin: 18px 0 36px; }
+  .credits .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .credits h3 { font-size: 28px; color: var(--paper); margin-bottom: 14px; }
+  .credits li { font-size: 21px; line-height: 1.45; margin-bottom: 10px; list-style: none; }
+  .credits a { color: var(--teal); text-decoration: none; }
+
+  /* chrome */
+  #hud { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.08); z-index: 20; }
+  #bar { height: 100%; background: var(--teal); width: 0; transition: width .4s; }
+  #count { position: fixed; right: 18px; bottom: 12px; font: 500 14px Inter, Arial, sans-serif; color: rgba(244,241,234,.55); z-index: 20; }
+  #hint { position: fixed; left: 18px; bottom: 12px; font: 500 14px Inter, Arial, sans-serif; color: rgba(244,241,234,.45); z-index: 20; transition: opacity 1s; }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; background: rgba(5,14,26,.96); border-top: 2px solid var(--teal); color: var(--paper); font: 400 18px/1.55 Inter, Arial, sans-serif; padding: 18px 28px 28px; z-index: 30; display: none; }
+  #notes.show { display: block; }
+  #notes b { color: var(--teal); }
+  .navbtn { position: fixed; top: 50%; transform: translateY(-50%); width: 56px; height: 96px; border: 0; background: rgba(255,255,255,.04); color: rgba(255,255,255,.5); font-size: 32px; cursor: pointer; z-index: 20; border-radius: 6px; }
+  .navbtn:hover { background: rgba(255,255,255,.12); color: #fff; }
+  #prev { left: 8px; } #next { right: 8px; }
+  @media print {
+    html, body { overflow: visible; background: none; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { position: relative; opacity: 1; visibility: visible; width: 1920px; height: 1080px; page-break-after: always; }
+    #hud, #count, #hint, #notes, .navbtn { display: none !important; }
+    @page { size: 1920px 1080px; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Cover · Peter -->
+<section class="slide cover" data-speaker="Peter" data-time="1 min">
+  <img class="bg drift" src="img/map-network.jpg" alt="World map with a dot for every ocean instrument that reported this week">
+  <div class="fade"></div>
+  <div class="speaker">Peter</div>
+  <div class="content">
+    <div class="eyebrow rise">Working group · Ocean observing</div>
+    <h1 class="rise d1">Connect what already exists</h1>
+    <p class="sub rise d2">How ocean observing can meet real user needs: lessons from fisheries and offshore wind</p>
+  </div>
+  <div class="stats">
+    <div class="stat rise d3"><div class="num">10,994</div><p>instruments reported this week</p></div>
+    <div class="stat rise d4"><div class="num amber">81%</div><p>of platforms run by just five countries</p></div>
+    <div class="stat rise d5"><div class="num teal">39 of 120</div><p>national systems don’t fully share their data</p></div>
+  </div>
+  <div class="footer"><span>Peter · Thulwaneng · Wan</span><span>ECOP Leadership Workshop · Xiamen · 15–17 December 2026</span></div>
+  <aside>PETER, about 1 minute.
+The ocean has no borders. Heat stored off Peru changes rainfall in East Africa, and a storm that forms over the Atlantic makes landfall in the Caribbean. To forecast any of it, we have to measure all of it.
+Every dot on this map is an instrument that reported this week: almost eleven thousand of them. But five countries run 81% of them, and a third of national systems don’t fully share what they collect.
+All week we kept hearing one question: who is the end user? Our answer is that the biggest gains won’t come from new instruments. They’ll come from connecting the ones that already exist, and from letting the people who use the ocean help measure it. Two industries show how.</aside>
+</section>
+
+<!-- 2 · Fisheries · Peter -->
+<section class="slide fish" data-speaker="Peter" data-time="1 min">
+  <img class="photo drift" src="img/fisher-salmon-harbor.jpg" alt="A fisherman working on his boat in a marina">
+  <div class="credit" style="left:16px; bottom:16px;">Photo: Rick Obst, CC BY 2.0, Wikimedia Commons</div>
+  <div class="speaker">Peter</div>
+  <div class="content">
+    <div class="eyebrow rise">Case 1 · Fisheries</div>
+    <h2 class="rise d1">The users became the observers</h2>
+    <div class="big rise d2"><div class="num">~200</div><p>fishing boats have carried ocean sensors on their gear since 1995 (NOAA’s eMOLT program)</p></div>
+    <ul class="ticks rise d3">
+      <li>They measure bottom temperature and oxygen while they fish</li>
+      <li>Fishers get their own data back</li>
+      <li>The same data feeds ocean models, stock assessments and forecasts</li>
+    </ul>
+    <div class="inset rise d4"><img src="img/map-ships.jpg" alt="Map of ships and fishing vessels reporting ocean data"><span>1,531 ships and fishing vessels report to the global system every week</span></div>
+  </div>
+  <aside>PETER, about 1 minute.
+Fisheries are the oldest users of ocean data, and they show the model works. Since 1995, nearly two hundred fishing boats in the northeastern United States have carried cheap sensors on their traps and nets.
+They get their own data back, and the same data improves the stock assessments that set their quotas. Because the user is also the observer, it has lasted thirty years, and the data flows into a central system everyone can use.
+Hand off: “If fishing boats can do this, what about the newest industry at sea? Thulwaneng.”</aside>
+</section>
+
+<!-- 3 · Offshore wind · Thulwaneng -->
+<section class="slide wind" data-speaker="Thulwaneng" data-time="2 min">
+  <img class="photo drift" src="img/wind-middelgrunden.jpg" alt="Offshore wind turbines beside a harbour entrance with sailing boats">
+  <div class="shade"></div>
+  <div class="credit" style="right:16px; top:480px;">Photo: Kritzolina, CC BY-SA 4.0, Wikimedia Commons</div>
+  <div class="speaker">Thulwaneng</div>
+  <div class="headline">
+    <div class="eyebrow rise">Case 2 · Offshore wind</div>
+    <h2 class="rise d1">Wind farms measure the ocean every day, and almost none of it is shared</h2>
+  </div>
+  <div class="row">
+    <div class="scale rise d2">
+      <div class="num">51 GW</div>
+      <p>of offshore wind in China by October 2026, <b>more than half the world’s total</b></p>
+      <p>Each farm measures <b>wind, waves, currents, temperature and the seabed</b>, for decades, in the coastal waters where the global network is thinnest.</p>
+    </div>
+    <div class="barriers rise d3">
+      <h3>Why the data stays on company servers</h3>
+      <div class="chips">
+        <div class="chip"><b>Commercial sensitivity</b><span>Wind data shows what a site can earn</span></div>
+        <div class="chip"><b>No obligation</b><span>Most leases and permits never ask</span></div>
+        <div class="chip"><b>No common pipe</b><span>No standard route into national or global systems</span></div>
+        <div class="chip"><b>No benefit</b><span>Nobody shows companies what they get back</span></div>
+      </div>
+    </div>
+  </div>
+  <aside>THULWANENG, about 2 minutes.
+Offshore wind is the fastest-growing new user of ocean data, and China now has more than half of the world’s capacity. Before anyone invests, a wind farm needs to know the wind, waves, currents and seabed. Once it is running, operators need weather windows every day to send crews out.
+So every wind farm is already an observing station, for twenty years or more, in exactly the coastal waters where we have the fewest instruments.
+But the data is stuck. Companies worry it shows competitors what a site is worth. Most leases never asked them to share. Even a willing company has no standard way to send data to a national or global system. And nobody has shown them what they’d get back.
+Hand off: “So how do we get it out? Wan.”</aside>
+</section>
+
+<!-- 4 · The fix · Wan -->
+<section class="slide fix" data-speaker="Wan" data-time="1.5 min">
+  <img class="bg drift" src="img/map-connect.jpg" alt="Map showing links between national observing systems and the shared global system">
+  <div class="speaker">Wan</div>
+  <div class="content">
+    <div class="eyebrow rise">The fix</div>
+    <h2 class="rise d1">Four steps to get wind farm data into one system</h2>
+    <div class="steps">
+      <div class="step rise d2"><div class="n">1</div><h3>Require it</h3><p>Write data sharing into leases and permits. The UK’s standard lease clause already asks for all environmental data over a project’s life.</p></div>
+      <div class="step rise d3"><div class="n">2</div><h3>Split open from sensitive</h3><p>Share waves, currents and temperature openly and fast. Hold back commercial wind data for a fixed time (two years in the UK).</p></div>
+      <div class="step rise d4"><div class="n">3</div><h3>Build one pipe</h3><p>Register sensors with OceanOPS, publish in standard formats, and route data to national centres and the global system.</p></div>
+      <div class="step rise d5"><div class="n">4</div><h3>Give value back</h3><p>Better forecasts and weather windows for operators, faster permits, and trust with fishers, as eMOLT does for fishing boats.</p></div>
+    </div>
+    <div class="proof rise d5">
+      <div><b>It already works</b><p>The UK’s Marine Data Exchange shares over 200 TB of offshore survey data for free. New York’s offshore lidar buoy data is public.</p></div>
+      <div><b>Farms already built?</b><p>Start with voluntary agreements and free data hosting, then add the clause when leases are renewed or sites repowered.</p></div>
+    </div>
+  </div>
+  <aside>WAN, about 1.5 minutes.
+Each barrier has an answer. No obligation? Write it into the lease, as the UK already does. Commercially sensitive? Split it: ocean conditions go out quickly, and wind data is held back for a fixed time. No standard way to share? Build one pipe into the systems that already exist. No benefit? Give value back, the same way fishers in eMOLT get their own data.
+And this isn’t theory. The UK’s Marine Data Exchange already shares over two hundred terabytes of offshore survey data for free. For farms that are already built, start with voluntary agreements and free hosting, then add the clause when leases are renewed.</aside>
+</section>
+
+<!-- 5 · Template summary · Wan -->
+<section class="slide summary" data-speaker="Wan" data-time="1 min">
+  <div class="band">
+    <div class="eyebrow">Working Group | Ocean observing</div>
+    <h2>How can ocean observing meet real user needs? Connect what already exists, and let the users observe.</h2>
+  </div>
+  <div class="speaker">Presenters: Peter, Thulwaneng, Wan</div>
+  <div class="grid4">
+    <div class="box rise"><h3>What is measured</h3><p>A global network of 10,994 instruments a week, plus wind, waves, currents, temperature and oxygen measured continuously at offshore wind farms and on fishing gear.</p></div>
+    <div class="box rise d1"><h3>Users and decisions</h3><p>Fisheries managers set catches. Fishers choose where to fish. Wind developers choose sites and designs. Operators choose safe weather windows. Regulators grant permits.</p></div>
+    <div class="box rise d2"><h3>Gaps and data access</h3><p>Wind farm data stays on company servers: commercial sensitivity, no obligation, no common pipe, no clear benefit. 39 of 120 national systems don’t fully share.</p></div>
+    <div class="box rise d3"><h3>Keeping it running</h3><p>Require sharing in leases, hold back only sensitive data, use one standard pipe to national and global systems, and give value back, as eMOLT does for fishers.</p></div>
+  </div>
+  <div class="follow rise d4">
+    <h3>Follow-up for organizers</h3>
+    <dl>
+      <dt>Next step within 90 days</dt><dd>List the offshore wind farms in one region, what each measures and what is shared. Draft a model data-sharing clause. Report by March 2027.</dd>
+      <dt>Partners and skills needed</dt><dd>A pilot wind developer, a leasing authority, a national ocean data centre, OceanOPS; data-standards and legal skills.</dd>
+      <dt>One suggestion for OceanObs’29</dt><dd>Publish a model data-sharing clause for offshore wind leases, with a 2029 target for farms sharing core ocean data.</dd>
+      <dt>One suggestion for Fujian-OI</dt><dd>Pilot connecting one offshore wind farm’s ocean sensors to an open data feed.</dd>
+      <dt>Who wants to continue</dt><dd>[Names, only if people agree]</dd>
+      <dt>AI tools used</dt><dd>Claude, to build the map and draft slides. Figures checked against OceanOPS, IOC, NOAA, OBIS and The Crown Estate.</dd>
+    </dl>
+  </div>
+  <div class="footer"><span>ECOP Leadership Workshop · Xiamen · 15–17 December 2026</span><span></span></div>
+  <aside>WAN, about 1 minute.
+To sum up: the data is already being collected, by fishing boats and by wind farms. Our job is to get it into the system everyone else uses.
+Our next step for the next 90 days: list the wind farms in one region, what they measure and what they share, and draft a model data-sharing clause. For OceanObs’29, publish that clause with a 2029 target. For Fujian-OI, pilot one wind farm feeding an open data stream.
+No new instruments are needed, only agreements, standards and a reason for companies to share. Thank you.</aside>
+</section>
+
+<!-- 6 · Sources and credits -->
+<section class="slide credits" data-speaker="" data-time="">
+  <div class="content">
+    <div class="eyebrow">Appendix</div>
+    <h2>Sources and photo credits</h2>
+    <div class="cols">
+      <div>
+        <h3>Data and sources</h3>
+        <ul>
+          <li>Map images and global figures: <a href="https://ocean-obs-map.elster904.workers.dev/">Connecting ocean observing</a>, Center for Ocean Leadership view, data as of 8 Dec 2026 (OceanOPS, IOC Sea Level Station Monitoring Facility, NOAA NDBC, OBIS, Global Ocean Observing Databases Master Catalog)</li>
+          <li>eMOLT: <a href="https://www.fisheries.noaa.gov/new-england-mid-atlantic/climate/partnering-fishing-industry-monitor-northeast-shelf">NOAA Fisheries, Partnering with the fishing industry</a></li>
+          <li>China offshore wind, 51.27 GW to Oct 2026: <a href="https://www.offshorewind.biz/2026/12/07/china-now-holds-more-than-half-of-global-offshore-wind-capacity-nea-says">offshoreWIND.biz, citing China’s NEA</a></li>
+          <li>Lease data clause and two-year wind data protection: <a href="https://www.thecrownestate.co.uk/media/3218/ei-marine-data-policy.pdf">The Crown Estate marine data policy</a></li>
+          <li>Marine Data Exchange, 200+ TB: <a href="https://www.thecrownestate.co.uk/our-business/marine/providing-the-worlds-largest-resource-of-marine-industry-survey-data">The Crown Estate</a></li>
+          <li>New York floating lidar buoy data: <a href="https://catalog.data.gov/dataset/floating-lidar-buoy-data-beginning-august-2019">data.gov</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Photos (Wikimedia Commons)</h3>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Fisherman_Working_on_His_Boat_at_Salmon_Harbor_Marina.jpg">Fisherman working on his boat at Salmon Harbor Marina</a>, Rick Obst, CC BY 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Middelgrunden_offshore_wind_farm_03.jpg">Middelgrunden offshore wind farm</a>, Kritzolina, CC BY-SA 4.0</li>
+          <li>Map basemap: Natural Earth (public domain)</li>
+        </ul>
+        <h3 style="margin-top:28px;">Speaker controls</h3>
+        <ul>
+          <li>→ / Space: next · ← : back · N: speaker notes · F: full screen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside>Appendix: sources and photo credits. Not presented.</aside>
+</section>
+
+</div>
+
+<button class="navbtn" id="prev" aria-label="Previous slide">‹</button>
+<button class="navbtn" id="next" aria-label="Next slide">›</button>
+<div id="hud"><div id="bar"></div></div>
+<div id="count"></div>
+<div id="hint">← → to move · N for notes · F for full screen</div>
+<div id="notes"></div>
+
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const notes = document.getElementById('notes');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('active', k === i));
+    document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    const s = slides[i];
+    const aside = s.querySelector('aside');
+    const who = s.dataset.speaker ? '<b>' + s.dataset.speaker + ' · ' + s.dataset.time + '</b><br>' : '';
+    notes.innerHTML = who + (aside ? aside.textContent.trim().replace(/\n/g, '<br>') : '');
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('show');
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+    }
+  });
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  let x0 = null;
+  document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  setTimeout(() => { document.getElementById('hint').style.opacity = 0; }, 6000);
+  window.addEventListener('resize', fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>
